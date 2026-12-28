@@ -69,7 +69,7 @@ def enc(t):
     return bytes(out)
 
 # ---- exe ----
-OUT = os.path.join(paths.OUTPUT, args.weight)
+OUT = os.path.join(paths.OUTPUT, args.weight + ("_gensen" if os.environ.get("WA2_FONT") == "gensen" else ""))
 GAMES = {"main": (paths.GAME, "WA2.exe"), "special": (paths.SPECIAL, "WA2_Special.exe")}
 TABLE = None
 for which, (_, exe_name) in GAMES.items():

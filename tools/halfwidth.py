@@ -14,7 +14,7 @@ def latin_weight():
     """YuPearl-Regular.ttf (1.011) draws broken Latin letters and digits (its kanji are fine), so the Regular build
     takes its half-width glyphs from Medium, as the PS3 patch did"""
     w = os.environ.get("WEIGHT", "Medium")
-    return "Medium" if w == "Regular" else w
+    return "Medium" if w == "Regular" and not pcglyph.GENSEN_ONLY else w
 
 def chars():
     return [chr(c) for c in range(0x20, 0x7E)]

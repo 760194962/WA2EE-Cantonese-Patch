@@ -17,10 +17,18 @@ ATLAS = {   # name: (body file, outline file, cell px, outline radius px)
 }
 CALIB = "亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏"
 
+# WA2_FONT=gensen: draw everything with 源泉圓體 TC (it has every character, so no fallback is needed)
+GENSEN_ONLY = os.environ.get("WA2_FONT") == "gensen"
+_GW = {"Light": "L", "Regular": "R", "Medium": "M", "ExtraLight": "EL", "SemiBold": "B"}
+
+def font_path(weight=None):
+    weight = weight or os.environ.get("WEIGHT", "Medium")
+    if GENSEN_ONLY: return paths.GENSEN.replace("-M.otf", "-%s.otf" % _GW[weight])
+    return paths.YUPEARL % weight
+
 @functools.lru_cache(None)
 def font(size, weight=None):
-    weight = weight or os.environ.get("WEIGHT", "Medium")
-    return ImageFont.truetype(paths.YUPEARL % weight, size)
+    return ImageFont.truetype(font_path(weight), size)
 
 @functools.lru_cache(None)
 def fallback(size):
@@ -32,7 +40,7 @@ def fallback(size):
 def _cmap(weight=None):
     weight = weight or os.environ.get("WEIGHT", "Medium")
     from fontTools.ttLib import TTFont
-    return set(TTFont(paths.YUPEARL % weight).getBestCmap())
+    return set(TTFont(font_path(weight)).getBestCmap())
 
 def _ink(ch, size, cell):
     f = font(size) if ord(ch) in _cmap() else fallback(size)
